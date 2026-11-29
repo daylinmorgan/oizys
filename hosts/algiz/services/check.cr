@@ -17,10 +17,6 @@ module Crane
   end
 end
 
-images_file = File.join(__DIR__, "images.nix")
-raw_json = `nix eval -f #{images_file.inspect} --json`
-raise "nix eval failed" unless $?.success?
-
 def tag_to_version(tag : String) : SemanticVersion?
   base = tag.split('-', 2).first.lstrip('v')
   SemanticVersion.parse?(base)
@@ -60,21 +56,28 @@ def load_data(raw_json : String, to_ignore : Array(String)) : Hash(String, Strin
   end
 end
 
-to_ignore = ["redis"]
+module Check
+  def self.run
+    to_ignore = ["redis"]
+    OptionParser.parse do |parser|
+      parser.banner = "Oizys image version checker!"
+      parser.on "-i NAME", "--ignore=NAME", "images to ignore (comma-seperated, [String], default: #{to_ignore})" do |names|
+        to_ignore = names.split(",")
+      end
+      parser.on "-h", "--help", "Show this help" do
+        puts parser
+        exit
+      end
+    end
 
-OptionParser.parse do |parser|
-  parser.banner = "Oizys image version checker!"
-  parser.on "-i NAME", "--ignore=NAME", "comma-seperated images to ignore" do |names|
-    to_ignore = names.split(",")
-  end
-  parser.on "-h", "--help", "Show this help" do
-    puts parser
-    exit
+    images_file = File.join(__DIR__, "images.nix")
+    raw_json = `nix eval -f #{images_file.inspect} --json`
+    raise "nix eval failed" unless $?.success?
+    data = load_data(raw_json, to_ignore)
+    data.each do |service, ref|
+      check_for_updates(service, ref)
+    end
   end
 end
 
-data = load_data(raw_json, to_ignore)
-puts data
-data.each do |service, ref|
-  check_for_updates(service, ref)
-end
+Check.run
