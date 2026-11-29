@@ -2,12 +2,14 @@
 #! nix-shell -i crystal -p crystal crane
 
 require "json"
+require "option_parser"
 require "semantic_version"
 require "colorize"
 
 module Crane
   @@bin = Process.find_executable("crane") || raise "crane not found in PATH"
-  def self.ls(url : String) Array(String)
+
+  def self.ls(url : String) : Array(String)
     output = IO::Memory.new
     status = Process.run(@@bin, ["ls", url], output: output, error: Process::Redirect::Inherit)
     raise "crane ls failed for #{url}" unless status.success?
@@ -18,9 +20,6 @@ end
 images_file = File.join(__DIR__, "images.nix")
 raw_json = `nix eval -f #{images_file.inspect} --json`
 raise "nix eval failed" unless $?.success?
-
-puts "ignoring redis!"
-data = Hash(String, String).from_json(raw_json).select { |k, _| k != "redis" }
 
 def tag_to_version(tag : String) : SemanticVersion?
   base = tag.split('-', 2).first.lstrip('v')
@@ -53,6 +52,29 @@ def check_for_updates(service : String, current_ref : String)
   end
 end
 
+def load_data(raw_json : String, to_ignore : Array(String)) : Hash(String, String)
+  Hash(String, String).from_json(raw_json).select do |k, _|
+    has = to_ignore.includes?(k)
+    puts "skipping #{k}".colorize.yellow if has
+    !has
+  end
+end
+
+to_ignore = ["redis"]
+
+OptionParser.parse do |parser|
+  parser.banner = "Oizys image version checker!"
+  parser.on "-i NAME", "--ignore=NAME", "comma-seperated images to ignore" do |names|
+    to_ignore = names.split(",")
+  end
+  parser.on "-h", "--help", "Show this help" do
+    puts parser
+    exit
+  end
+end
+
+data = load_data(raw_json, to_ignore)
+puts data
 data.each do |service, ref|
   check_for_updates(service, ref)
 end
