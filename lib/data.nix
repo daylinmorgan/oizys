@@ -13,8 +13,12 @@
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
     ];
   };
+
   nixpkgs-overlays = {
     # nixpkgs-unstable = { pkg = PR-num };
+    nixpkgs-crystal-1_22 = {
+      crystal = 575447;
+    };
   };
   # unfree packages permitted in both the flake's pkgs and host builds
   unfree-packages = [

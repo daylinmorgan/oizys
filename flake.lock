@@ -415,6 +415,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-crystal-1_22": {
+      "locked": {
+        "lastModified": 1795034385,
+        "narHash": "sha256-/iA54wHJKrusH7AhFs+xmp1zar2HUzP+ZEQ+Rm+LCC0=",
+        "owner": "Fijxu",
+        "repo": "nixpkgs",
+        "rev": "0983d64901c17638c014e38b405cbe3ddc792b90",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Fijxu",
+        "ref": "feat/crystal_1_22",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1795321040,
@@ -646,6 +662,7 @@
         "nixpkgs": [
           "nixpkgs-nixos-unstable"
         ],
+        "nixpkgs-crystal-1_22": "nixpkgs-crystal-1_22",
         "nixpkgs-lib": "nixpkgs-lib",
         "nixpkgs-nixos-unstable": "nixpkgs-nixos-unstable",
         "nixpkgs-unstable": "nixpkgs-unstable",
