@@ -9,7 +9,15 @@
 
 ## software
 
-- [ ] bump difftastic to 0.71?
+- [x] bump difftastic to 0.71?
+
+- [ ] resolve these from building `adloniant`:
+  ```
+  warning: The option `accessibleFrom' defined in `/nix/store/d1i6cy11nmg24nkib4r75jvy5mkvp729-source/hosts/adloniant/services/qbittorrent' has been renamed to `allowedIngress'.
+  warning: vpnNamespaces.air-na.openVPNPorts is deprecated and will be removed.
+  Use vpnNamespaces.air-na.vpn.allowedTCPPorts and
+  vpnNamespaces.air-na.vpn.allowedUDPPorts instead.
+  ```
 
 ## hardware
 
