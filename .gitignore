@@ -1,2 +1,4 @@
 result*
 .task.mk
+pkgs/oizys-cr/lib
+pkgs/oizys-cr/bin
