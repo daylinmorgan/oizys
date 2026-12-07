@@ -35,6 +35,7 @@ require("lazy").setup({
     { import = "plugins.language.python" },
     { import = "plugins.language.tex" },
     { import = "plugins.language.usu" },
+    { import = "plugins.language.crystal"},
 
     import_if_exe("revo", "plugins.language.revo"),
     import_if_exe("go", "plugins.language.go"),

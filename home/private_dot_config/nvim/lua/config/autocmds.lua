@@ -44,3 +44,10 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
   command = "set filetype=systemd",
   group = "FileTypeQuadlet",
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = {"cr"},
+  callback = function()
+    vim.bo.commentstring = "# %s"
+  end
+})
