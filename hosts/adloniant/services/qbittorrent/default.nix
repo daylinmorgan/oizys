@@ -22,7 +22,7 @@ in
     wireguardConfigFile = config.sops.secrets.wg-conf.path;
 
     # Who may reach the mapped ports: the LAN and the host loopback (Caddy).
-    accessibleFrom = [
+    allowedIngress = [
       "192.168.50.0/24"
       "127.0.0.1"
     ];
@@ -37,12 +37,8 @@ in
     ];
 
     # Inbound torrent traffic allowed through the VPN interface.
-    openVPNPorts = [
-      {
-        port = torrentingPort;
-        protocol = "both";
-      }
-    ];
+    vpn.allowedTCPPorts = [ torrentingPort ];
+    vpn.allowedUDPPorts = [ torrentingPort ];
   };
 
   systemd.services.qbittorrent = {
