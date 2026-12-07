@@ -15,6 +15,7 @@ in
       shards
       ameba
       ameba-ls
+      crystalline
     ];
   };
 }
