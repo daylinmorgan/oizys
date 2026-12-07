@@ -13,6 +13,8 @@ in
     environment.systemPackages = with pkgs; [
       crystal
       shards
+      ameba
+      ameba-ls
     ];
   };
 }
