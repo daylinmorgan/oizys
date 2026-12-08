@@ -24,7 +24,7 @@ end
 
 def get_sorted_version_tags(url : String) : Array(SemanticVersion)
   parsed = Crane.ls(url).map { |tag| tag_to_version(tag) }
-  tags = parsed.compact.sort.reverse!
+  tags = parsed.compact.sort!.reverse!
   puts ">> #{tags.size}/#{parsed.size} version-like tags".colorize.cyan
   tags
 end
