@@ -1,5 +1,5 @@
 {
-  continuwuity = "forgejo.ellis.link/continuwuation/continuwuity:v26.11.0";
+  continuwuity = "forgejo.ellis.link/continuwuation/continuwuity:v26.11.1";
   forgejo = "codeberg.org/forgejo/forgejo:17.0.1";
   gotosocial = "docker.io/superseriousbusiness/gotosocial:0.22.3";
   # linkding = "sissbruecker/linkding:1.44.1-plus-alpine";
