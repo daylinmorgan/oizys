@@ -25,3 +25,5 @@ windows-vm-desktop-item
 lock
 gitea
 dragon
+# too big too continuously cache and mostly just moving existing files around
+firefox-nightly-bin-unwrapped
