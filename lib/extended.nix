@@ -37,6 +37,14 @@ in
 let
   data = (import ./data.nix);
 
+
+  hostnames  =
+    ../hosts
+    |> readDir
+    |> attrNames;
+
+
+
   # shared by the flake's own pkgs (lib/default.nix) and host builds (modules/nix.nix)
   allowUnfreePredicate = pkg: elem (final.getName pkg) (data.unfree-packages or [ ]);
 
@@ -324,5 +332,6 @@ in
     data
     findModulesList
     allowUnfreePredicate
+    hostnames
     ;
 }
