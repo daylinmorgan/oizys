@@ -61,7 +61,12 @@ in
     });
 
   services.caddy.virtualHosts."git.dayl.in".extraConfig = ''
-    import no-ai
+    # let git clones and archive tarballs through (e.g. flake inputs fetched
+    # from GHA runners, which live in azure), but block the web UI
+    @not-fetch not path_regexp ^/[^/]+/[^/]+(\.git/|/archive/)
+    route @not-fetch {
+      import no-ai
+    }
     reverse_proxy http://localhost:3000
   '';
 
